@@ -14,7 +14,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Taygen Burgess | Mechatronics Engineering &amp; Aerospace Portfolio">
     <meta name="twitter:description" content="Taygen Burgess is a Mechatronics Engineering student at the University of Canterbury in Christchurch, originally from Napier. Explore his aerospace, robotics and automation projects.">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20">
+    <link rel="stylesheet" href="assets/css/styles.css?v=21">
     <title>Taygen Burgess | Engineering Portfolio</title>
     <script type="application/ld+json">
 {
@@ -281,6 +281,7 @@
     <footer class="footer">
         <a href="#home" class="footer__brand">Taygen Burgess</a>
         <p><span id="year">2026</span></p>
+        <button class="analytics-settings" id="analytics-settings" type="button" aria-controls="analytics-consent" aria-expanded="false" hidden>Privacy settings</button>
         <a href="#home" class="back-top" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
     </footer>
     <dialog class="photo-dialog" id="photo-dialog" aria-label="Project photo viewer">
@@ -294,6 +295,16 @@
             </div>
         </div>
     </dialog>
-    <script src="assets/js/main.js?v=21"></script>
+    <aside class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-title" hidden>
+        <h2 id="analytics-title">Website analytics</h2>
+        <p>Optional Google Analytics helps me understand visits, project interactions and downloads. If you accept, Google may use analytics cookies. You can change your choice anytime in Privacy settings.</p>
+        <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a></p>
+        <div class="analytics-consent__actions">
+            <button type="button" data-analytics-choice="denied">Decline</button>
+            <button type="button" data-analytics-choice="granted">Accept analytics</button>
+        </div>
+    </aside>
+    <script src="assets/js/main.js?v=22"></script>
+    <script src="assets/js/analytics.js?v=1"></script>
 </body>
 </html>

@@ -126,6 +126,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
         if (expand) expand.hidden = !currentImage() || typeof photoDialog?.showModal !== 'function';
     };
     const showSlide = index => {
+        const previous = active;
         active = (index + slides.length) % slides.length;
         slides.forEach((slide, i) => slide.classList.toggle('is-active', i === active));
         dots.forEach((dot, i) => {
@@ -134,6 +135,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
         });
         updateExpand();
         if (photoDialog?.open && openGallery === gallery) renderDialog();
+        if (previous !== active) carousel.dispatchEvent(new CustomEvent('portfolio:gallery', {bubbles:true, detail:{interaction:'slide', slide:active + 1}}));
     };
     const gallery = {
         currentImage,
@@ -157,6 +159,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
         lastExpand = expand;
         renderDialog();
         photoDialog.showModal();
+        carousel.dispatchEvent(new CustomEvent('portfolio:gallery', {bubbles:true, detail:{interaction:'enlarge', slide:active + 1}}));
         document.body.classList.add('photo-viewer-open');
         photoDialog.querySelector('.photo-dialog__close')?.focus();
     };
