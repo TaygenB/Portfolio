@@ -1,14 +1,12 @@
-# This Portfolio was made possible by Bedimcode
-## [Watch it on youtube](https://youtu.be/AKNvTxWOdKw)
-### Portfolio Responsive Complete
+# Taygen Burgess — Engineering Portfolio
 
-- Responsive Personal Portfolio Website HTML CSS & JavaScript.
-- Contains animations when scrolling.
-- Smooth scrolling in each section.
-- Developed first with the Mobile First methodology, then for desktop.
-- Compatible with all mobile devices and with a beautiful and pleasant user interface.
+**[View Taygen Burgess's engineering portfolio](https://taygenb.github.io/Portfolio/)**
 
-💙 Join the channel to see more videos like this. [Bedimcode](https://www.youtube.com/@Bedimcode)
+Taygen Burgess is a Mechatronics Engineering student at the University of Canterbury in Christchurch, New Zealand, originally from Napier. The portfolio features high-power rocketry, robotics, PLC automation, project photography and technical reports.
 
-![preview img](/preview.png)
+- [LinkedIn](https://www.linkedin.com/in/taygen-burgess/)
+- [Portfolio](https://taygenb.github.io/Portfolio/)
 
+## Template credit
+
+Adapted from [Bedimcode's responsive portfolio template](https://youtu.be/AKNvTxWOdKw).
