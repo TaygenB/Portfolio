@@ -280,3 +280,55 @@ if (cvDownload) {
         })
         .catch(() => { /* Keep the link hidden if the file is unavailable. */ });
 }
+
+/* Expand long project narratives automatically, with no extra markup needed for new projects. */
+document.querySelectorAll('.project-description').forEach((description, index) => {
+    const heading = description.closest('.project-row')?.querySelector('.project-heading h3')?.textContent.trim() || 'project';
+    if (!description.id) description.id = 'project-description-' + (index + 1);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'project-read-more';
+    button.hidden = true;
+    button.setAttribute('aria-controls', description.id);
+    button.innerHTML = '<span class="project-read-more__label">Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    description.after(button);
+    const label = button.querySelector('.project-read-more__label');
+    let expanded = false;
+
+    function updatePreview() {
+        const style = getComputedStyle(description);
+        const lineHeight = parseFloat(style.lineHeight);
+        const previewLines = Number(style.getPropertyValue('--project-preview-lines')) || 9;
+        const previewHeight = Math.ceil(lineHeight * previewLines);
+        if (!Number.isFinite(previewHeight) || !description.clientWidth) return;
+
+        description.style.setProperty('--project-preview-height', previewHeight + 'px');
+        // Avoid hiding just one short line at the end of an otherwise readable description.
+        const needsToggle = description.scrollHeight > previewHeight + lineHeight;
+        const collapsed = needsToggle && !expanded;
+        description.classList.toggle('is-collapsed', collapsed);
+        button.hidden = !needsToggle;
+        button.setAttribute('aria-expanded', String(!collapsed));
+        label.textContent = collapsed ? 'Read more' : 'Read less';
+        button.setAttribute('aria-label', label.textContent + ' about ' + heading);
+    }
+
+    button.addEventListener('click', () => {
+        expanded = description.classList.contains('is-collapsed');
+        updatePreview();
+        if (!expanded && button.getBoundingClientRect().top < 80) {
+            button.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+    });
+    // If a future description contains links or other focusable elements, reveal them on keyboard focus.
+    description.addEventListener('focusin', () => {
+        if (!description.classList.contains('is-collapsed')) return;
+        expanded = true;
+        updatePreview();
+    });
+    window.addEventListener('resize', updatePreview, { passive: true });
+    window.addEventListener('load', updatePreview, { once: true });
+    document.fonts?.ready.then(updatePreview);
+    updatePreview();
+});

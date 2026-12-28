@@ -311,3 +311,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .analytics-consent__actions button:hover { border-color: var(--accent); }
 .analytics-consent__actions button[data-analytics-choice="granted"] { color: #fff; background: var(--accent); border-color: var(--accent); }
 @media (max-width: 540px) { .analytics-consent { right: 12px; bottom: 12px; width: calc(100vw - 24px); padding: 16px; } }
+
+/* Read more: automatically limit long project narratives, leaving facts and reports visible. */
+.project-description { --project-preview-lines: 9; }
+.project-description.is-collapsed { max-height: var(--project-preview-height); overflow: hidden; mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 1.5em), transparent 100%); }
+.project-read-more { display: inline-flex; align-items: center; gap: 9px; padding: 7px 0; min-height: 44px; margin-top: 4px; color: var(--accent); background: transparent; border: 0; font-size: .94rem; font-weight: 650; cursor: pointer; }
+.project-read-more:hover .project-read-more__label { text-decoration: underline; text-underline-offset: 4px; }
+.project-read-more svg { width: 15px; height: 15px; transition: transform .2s ease; }
+.project-read-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (max-width: 760px) { .project-description { --project-preview-lines: 8; } }
