@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fdfbf8">
-    <meta name="description" content="Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, CAD and automation projects.">
+    <meta name="description" content="Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, computer vision, CAD and automation projects.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://taygenb.github.io/Portfolio/">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Taygen Burgess | Engineering Portfolio">
-    <meta property="og:description" content="Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, CAD and automation projects.">
+    <meta property="og:description" content="Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, computer vision, CAD and automation projects.">
     <meta property="og:url" content="https://taygenb.github.io/Portfolio/">
     <meta property="og:site_name" content="Taygen Burgess">
     <meta property="og:image" content="https://taygenb.github.io/Portfolio/assets/img/Headshot.webp">
@@ -21,14 +21,14 @@
     <meta name="twitter:image" content="https://taygenb.github.io/Portfolio/assets/img/Headshot.webp">
     <meta name="twitter:image:alt" content="Headshot of Taygen Burgess">
     <meta name="twitter:title" content="Taygen Burgess | Engineering Portfolio">
-    <meta name="twitter:description" content="Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, CAD and automation projects.">
+    <meta name="twitter:description" content="Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, computer vision, CAD and automation projects.">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="assets/css/styles.css?v=22">
+    <link rel="stylesheet" href="assets/css/styles.css?v=23">
     <title>Taygen Burgess | Engineering Portfolio</title>
     <script type="application/ld+json">
 {
@@ -36,7 +36,7 @@
     "@type": "ProfilePage",
     "url": "https://taygenb.github.io/Portfolio/",
     "name": "Taygen Burgess | Engineering Portfolio",
-    "description": "Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, CAD and automation projects.",
+    "description": "Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, computer vision, CAD and automation projects.",
     "mainEntity": {
         "@type": "Person",
         "@id": "https://taygenb.github.io/Portfolio/#taygen-burgess",
@@ -55,7 +55,7 @@
             "https://www.linkedin.com/in/taygen-burgess/",
             "https://github.com/TaygenB"
         ],
-        "description": "Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, CAD and automation projects.",
+        "description": "Taygen Burgess, Mechatronics Engineering student at the University of Canterbury in Christchurch, from Napier. Aerospace, robotics, computer vision, CAD and automation projects.",
         "image": "https://taygenb.github.io/Portfolio/assets/img/Headshot.webp",
         "knowsAbout": [
             "Mechatronics Engineering",
@@ -63,6 +63,7 @@
             "Mechanical Design",
             "Computer-Aided Design",
             "Robotics",
+            "Computer Vision",
             "PLC Automation",
             "Embedded Systems",
             "Manufacturing",
@@ -243,6 +244,42 @@
                         </div>
                     </div>
                 </article>
+
+                <article class="project-row" id="tennis-ball-tracker">
+                    <div class="project-heading">
+                        <h3>Tennis Ball Tracking Camera</h3>
+                        <div class="project-card__meta"><span>Independent project</span><span>Computer vision</span></div>
+                    </div>
+                    <div class="project-gallery" data-carousel>
+                        <div class="project-gallery__track">
+                            <div class="project-gallery__slide is-active"><img src="assets/img/TennisDetection.png" alt="OpenCV tennis ball detection example showing an enclosing circle around the ball" loading="lazy"></div>
+                            <div class="project-gallery__slide"><img src="assets/img/TennisOriginal.png" alt="Original input image used for tennis ball detection" loading="lazy"></div>
+                            <div class="project-gallery__slide"><img src="assets/img/TennisHSV.png" alt="Input image converted to HSV colour space" loading="lazy"></div>
+                            <div class="project-gallery__slide"><img src="assets/img/TennisBinaryMask.png" alt="Binary mask isolating pixels matching the tennis ball colour" loading="lazy"></div>
+                            <button type="button" class="gallery-expand" data-expand aria-label="Enlarge project image" title="Enlarge image" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+                        </div>
+                        <div class="project-gallery__controls">
+                            <button type="button" class="gallery-arrow" data-prev aria-label="Previous image"><span aria-hidden="true">‹</span></button>
+                            <div class="gallery-dots"><button class="is-active" data-slide="0" aria-label="Show image 1"></button><button data-slide="1" aria-label="Show image 2"></button><button data-slide="2" aria-label="Show image 3"></button><button data-slide="3" aria-label="Show image 4"></button></div>
+                            <button type="button" class="gallery-arrow" data-next aria-label="Next image"><span aria-hidden="true">›</span></button>
+                        </div>
+                    </div>
+                    <div class="project-copy">
+                        <div class="project-description">
+                            <p>I am developing a computer vision system in Python and OpenCV with the aim of automatically following a tennis ball during a rally from a single camera positioned beside the court.</p>
+                            <p>The current prototype converts images to HSV colour space, uses Gaussian blurring and morphological filtering to reduce noise, and extracts contours to estimate the ball's centre and apparent radius. A separate video script reuses the detection function for webcam and prerecorded footage, displaying the ball position and recent trajectory.</p>
+                            <p>My next steps are to improve detection of fast-moving and partially obscured balls, evaluate accuracy and processing latency, and use the resulting position estimates as feedback for a motorised pan-and-tilt camera.</p>
+                        </div>
+                        <dl class="project-facts">
+                            <div><dt>Current status</dt><dd><strong>Prototype</strong><span class="fact-detail">Image detection and frame-by-frame video tracking</span></dd></div>
+                            <div><dt>Methods &amp; tools</dt><dd>Python · OpenCV · NumPy · HSV segmentation · Image processing</dd></div>
+                        </dl>
+                        <div class="project-report">
+                            <h4>Source code</h4>
+                            <a class="project-source-link" href="https://github.com/TaygenB/TennisBallTracker-OpenCV" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -285,6 +322,7 @@
                     <h3>Analysis &amp; technical documentation</h3>
                     <ul>
                         <li>Numerical modelling - Python and NumPy</li>
+                        <li>Computer vision and image processing - OpenCV</li>
                         <li>Flight simulation - OpenRocket</li>
                         <li>Engineering calculations</li>
                         <li>Prototyping, testing and evaluation</li>
