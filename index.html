@@ -267,12 +267,13 @@
                     <div class="project-copy">
                         <div class="project-description">
                             <p>I am developing a computer vision system in Python and OpenCV with the aim of automatically following a tennis ball during a rally from a single camera positioned beside the court.</p>
-                            <p>The current prototype converts images to HSV colour space, uses Gaussian blurring and morphological filtering to reduce noise, and extracts contours to estimate the ball's centre and apparent radius. A separate video script reuses the detection function for webcam and prerecorded footage, displaying the ball position and recent trajectory.</p>
-                            <p>My next steps are to improve detection of fast-moving and partially obscured balls, evaluate accuracy and processing latency, and use the resulting position estimates as feedback for a motorised pan-and-tilt camera.</p>
+                            <p>The detection pipeline uses Gaussian blurring, HSV colour thresholding and morphological opening and closing to isolate potential ball candidates. I have introduced minimum size, circularity and enclosing-circle fill-ratio criteria to reject small speckles and irregular objects that share the ball's colour, before selecting the largest qualifying contour.</p>
+                            <p>A separate video script applies the detector frame by frame to webcam or prerecorded footage and displays the estimated ball position and a recent 30-frame trajectory. I have also implemented horizontal and vertical pixel offsets relative to the centre of the image, with a visual alignment indicator that turns green when the detected ball is within 100 pixels of the crosshair. This provides an initial image-plane error measurement for the proposed pan-and-tilt feedback controller.</p>
+                            <p>Further development will focus on detecting smaller, distant and fast-moving balls, validating tracking accuracy and processing latency, and integrating the vision system with a motorised camera mount.</p>
                         </div>
                         <dl class="project-facts">
-                            <div><dt>Current status</dt><dd><strong>Prototype</strong><span class="fact-detail">Image detection and frame-by-frame video tracking</span></dd></div>
-                            <div><dt>Methods &amp; tools</dt><dd>Python · OpenCV · NumPy · HSV segmentation · Image processing</dd></div>
+                            <div><dt>Current status</dt><dd><strong>Prototype</strong><span class="fact-detail">Shape-filtered detection and image-centre error measurement</span></dd></div>
+                            <div><dt>Methods &amp; tools</dt><dd>Python · OpenCV · NumPy · HSV segmentation · Contour analysis</dd></div>
                         </dl>
                         <div class="project-report">
                             <h4>Source code</h4>
