@@ -266,14 +266,13 @@
                     </div>
                     <div class="project-copy">
                         <div class="project-description">
-                            <p>I am developing a computer vision system in Python and OpenCV with the aim of automatically following a tennis ball during a rally from a single camera positioned beside the court.</p>
-                            <p>The detection pipeline uses Gaussian blurring, HSV colour thresholding and morphological opening and closing to isolate potential ball candidates. I have introduced minimum size, circularity and enclosing-circle fill-ratio criteria to reject small speckles and irregular objects that share the ball's colour, before selecting the largest qualifying contour.</p>
-                            <p>A separate video script applies the detector frame by frame to webcam or prerecorded footage and displays the estimated ball position and a recent 30-frame trajectory. I have also implemented horizontal and vertical pixel offsets relative to the centre of the image, with a visual alignment indicator that turns green when the detected ball is within 100 pixels of the crosshair. This provides an initial image-plane error measurement for the proposed pan-and-tilt feedback controller.</p>
-                            <p>Further development will focus on detecting smaller, distant and fast-moving balls, validating tracking accuracy and processing latency, and integrating the vision system with a motorised camera mount.</p>
+                            <p>I am developing a computer vision system in Python and OpenCV to follow a tennis ball during a rally from a single camera positioned beside the court.</p>
+                            <p>The prototype combines HSV colour segmentation and contour analysis with velocity-based prediction, optical flow and RANSAC camera-motion compensation. Candidates are ranked by their shape, motion and proximity to the predicted ball position, with adaptive search regions and multi-frame confirmation to reduce background detections and support reacquisition.</p>
+                            <p>I have optimised processing through region-of-interest detection, cached grayscale frames and optional OpenCL acceleration. The system processes webcam and prerecorded footage, displays the ball's trajectory and provides image-centre error feedback for a future motorised pan-and-tilt controller. Further work will focus on outdoor lighting robustness, measured tracking accuracy and physical camera integration.</p>
                         </div>
                         <dl class="project-facts">
-                            <div><dt>Current status</dt><dd><strong>Prototype</strong><span class="fact-detail">Shape-filtered detection and image-centre error measurement</span></dd></div>
-                            <div><dt>Methods &amp; tools</dt><dd>Python · OpenCV · NumPy · HSV segmentation · Contour analysis</dd></div>
+                            <div><dt>Current status</dt><dd><strong>Prototype</strong><span class="fact-detail">Predictive video tracking and camera-motion compensation</span></dd></div>
+                            <div><dt>Methods &amp; tools</dt><dd>Python · OpenCV · NumPy · HSV segmentation · Optical flow · RANSAC · ROI · OpenCL</dd></div>
                         </dl>
                         <div class="project-report">
                             <h4>Source code</h4>
